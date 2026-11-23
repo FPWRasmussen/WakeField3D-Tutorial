@@ -17,7 +17,7 @@ import shapely
 import torch
 from oowl import boundaries as B
 from oowl import layouts as L
-from tqdm.auto import tqdm
+from tqdm import tqdm
 
 HERE = Path(__file__).resolve().parent
 WEIGHTS = HERE / "weights" / "wakefield3d.pt"
