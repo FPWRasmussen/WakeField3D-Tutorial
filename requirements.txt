@@ -1,0 +1,6 @@
+torch>=2.2
+oowl==0.1.1
+py_wake>=2.6
+numpy
+matplotlib
+shapely
