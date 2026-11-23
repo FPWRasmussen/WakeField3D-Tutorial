@@ -17,6 +17,7 @@ import shapely
 import torch
 from oowl import boundaries as B
 from oowl import layouts as L
+from tqdm.auto import tqdm
 
 HERE = Path(__file__).resolve().parent
 WEIGHTS = HERE / "weights" / "wakefield3d.pt"
@@ -216,7 +217,7 @@ def make_dataset(n_scenes, seed, turbines, labels) -> dict:
     added TI), as arrays."""
     size = np.array([[t.rotor_diameter, t.hub_height] for t in turbines])
     xys, kinds, rows = [], [], []
-    for i in range(n_scenes):
+    for i in tqdm(range(n_scenes), desc="labelling scenes with PyWake", unit="scene"):
         s = 1000 * seed + 2 * i
         r = np.random.default_rng(s)
         xy, kind, rings = random_farms(r, s, turbines)

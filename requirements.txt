@@ -4,3 +4,4 @@ py_wake>=2.6
 numpy
 matplotlib
 shapely
+tqdm
