@@ -31,3 +31,9 @@ tutorial_utils.py          figure style, point grids, batches, the training set'
 weights/wakefield3d.pt     the pretrained network
 data/training_scenes.npz   300 scenes of two farms, 600 flows of 512 labelled points
 ```
+
+## Limits
+
+The pretrained network copies PyWake's default set-up (section 3 of the notebook), lone turbines included, and
+has PyWake's limits. A version fine-tuned on RANS-AWF simulations is not shipped. It was trained on farms of 10 or
+more turbines with no data within 240 m of a rotor, so it does not cover the near wake or single turbines.
